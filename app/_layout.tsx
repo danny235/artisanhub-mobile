@@ -4,6 +4,8 @@ import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { ApolloProvider } from "@apollo/client/react";
+import client from "@/api/client";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -45,12 +47,14 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <GestureHandlerRootView style={{ flex: 1 }}>
-        <AuthProvider>
-          <RootLayoutNav />
-        </AuthProvider>
-      </GestureHandlerRootView>
-    </QueryClientProvider>
+    <ApolloProvider client={client}>
+      <QueryClientProvider client={queryClient}>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+          <AuthProvider>
+            <RootLayoutNav />
+          </AuthProvider>
+        </GestureHandlerRootView>
+      </QueryClientProvider>
+    </ApolloProvider>
   );
 }
